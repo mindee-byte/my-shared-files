@@ -1,0 +1,1129 @@
+<!-- Updated: 2026-12-23 00:34 EST | Op REASSURANCE Latvia PSP HLTA Planner (Netlify Ready) -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Op REASSURANCE Latvia PSP HLTA Planner *For Educational Purposes Only*</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+
+    /* Official CF 100 Form Styling */
+    .cf100-sheet {
+      background: #ffffff;
+      border: 2px solid #0f172a;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.12);
+    }
+    .cf100-cell {
+      border: 1px solid #1e293b;
+      padding: 6px 8px;
+    }
+    .cf100-label {
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #334155;
+      display: block;
+      margin-bottom: 2px;
+    }
+    .cf100-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #0f172a;
+      min-height: 18px;
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #print-area-wrapper {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .cf100-sheet {
+        box-shadow: none !important;
+        border: 2px solid #000000 !important;
+        width: 100% !important;
+        page-break-inside: avoid;
+      }
+      #view-3:not(.hidden) {
+        display: block !important;
+        width: 100% !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation & Command Bar (Hidden on Print) -->
+  <header class="no-print bg-slate-900 text-white border-b-4 border-red-600 sticky top-0 z-40 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-lg bg-red-600 flex items-center justify-center text-white shadow-inner shrink-0 mt-0.5">
+          <i class="fa-brands fa-canadian-maple-leaf text-2xl"></i>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 data-i18n="appTitle" class="text-lg sm:text-xl font-extrabold tracking-tight text-white">Op REASSURANCE Latvia PSP HLTA Planner *For Educational Purposes Only*</h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/30">
+              CBI 10.21 • HOME + 3RD LOCATION
+            </span>
+          </div>
+          <p data-i18n="appSubtitle" class="text-xs text-slate-300">Plan and check your HLTA — offline, on your device.</p>
+          <div class="mt-2 inline-block px-3 py-1.5 rounded-lg bg-amber-400/15 border border-amber-400/40 text-amber-200 text-[11px] leading-snug">
+            <strong class="text-amber-300">Site Designer:</strong> Major (OF-3) Abs Shitta-Bey CD, MBA, PEng<br />
+            Officer Commanding Roto 27-01 Det. Labrie &amp; Lielvārde Air Base<br />
+            National Support Element
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Controls + EN/FR Toggle -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="inline-flex rounded-lg bg-slate-800 p-0.5 border border-slate-700" role="group" aria-label="Language">
+          <button id="lang-en" onclick="setLanguage('en')" class="px-2.5 py-1.5 rounded-md text-xs font-bold bg-white text-slate-900 cursor-pointer">EN</button>
+          <button id="lang-fr" onclick="setLanguage('fr')" class="px-2.5 py-1.5 rounded-md text-xs font-bold text-slate-300 hover:text-white cursor-pointer">FR</button>
+        </div>
+        <button onclick="loadSampleData()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 transition cursor-pointer">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <span data-i18n="loadSample">Load Sample Deployment Data</span>
+        </button>
+        <button onclick="clearFormData()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition cursor-pointer">
+          <i class="fa-solid fa-rotate-left"></i>
+          <span data-i18n="clearForm">Clear Form</span>
+        </button>
+        <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold bg-red-600 hover:bg-red-500 text-white shadow transition cursor-pointer">
+          <i class="fa-solid fa-print"></i>
+          <span data-i18n="printCf100">Print / Export CF 100</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="bg-slate-950/60 border-t border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+        <nav class="flex flex-wrap gap-2 py-2" aria-label="Tabs">
+          <button id="tab-btn-1" onclick="switchTab(1)" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-slate-900 shadow-sm flex items-center gap-2 transition cursor-pointer">
+            <span class="w-5 h-5 rounded-full bg-slate-900 text-white text-[11px] flex items-center justify-center">1</span>
+            <span data-i18n="tab1">Intake &amp; Policy Audit</span>
+          </button>
+          <button id="tab-btn-2" onclick="switchTab(2)" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800/70 flex items-center gap-2 transition cursor-pointer">
+            <span class="w-5 h-5 rounded-full bg-red-600 text-white text-[11px] flex items-center justify-center">2</span>
+            <span data-i18n="tab2">Signature-Ready CF 100 &amp; Gate Tracker</span>
+          </button>
+          <button id="tab-btn-3" onclick="switchTab(3)" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800/70 flex items-center gap-2 transition cursor-pointer">
+            <span class="w-5 h-5 rounded-full bg-amber-500 text-slate-950 text-[11px] flex items-center justify-center">3</span>
+            <span data-i18n="tab3">Itinerary Log (ARDC)</span>
+          </button>
+        </nav>
+
+        <!-- Live Overall Readiness Pill -->
+        <div id="overall-badge" class="hidden sm:flex items-center gap-2 text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+          <i class="fa-solid fa-circle-check"></i>
+          <span>READY FOR STEP 5 (M-DRIVE / OR)</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: INTAKE FORM & REAL-TIME POLICY AUDIT ENGINE                   -->
+    <!-- ===================================================================== -->
+    <div id="view-1" class="no-print grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- LEFT COLUMN (7 cols): Structured Intake Form -->
+      <div class="lg:col-span-7 space-y-6">
+
+        <!-- Intro Banner -->
+        <div class="bg-blue-950 text-white rounded-xl p-4 border border-blue-800 shadow-sm flex items-start gap-3.5">
+          <div class="w-9 h-9 rounded-lg bg-blue-800/80 flex items-center justify-center text-blue-200 shrink-0 mt-0.5">
+            <i class="fa-solid fa-compass"></i>
+          </div>
+          <div class="text-xs sm:text-sm leading-relaxed">
+            <p data-i18n="guideTitle" class="font-bold text-blue-100">First-Time Deployer Quick Guide</p>
+            <p data-i18n="guideBody" class="text-blue-200/90 mt-0.5">
+              Enter your CFTPO dates, 17-day leave window, and third-location itinerary. NOIT is not required on our end; AO (Poland, Lithuania, Estonia) is No-Go, and Orange destinations are No-Go / transit under the new TFSO.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 1: Member & Unit Details -->
+        <section class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="bg-slate-800 text-white px-5 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <i class="fa-solid fa-id-card text-amber-400"></i>
+              <h2 data-i18n="sec1" class="text-sm font-bold uppercase tracking-wider">1. Member &amp; Deployment Identification</h2>
+            </div>
+            <span class="text-[11px] text-slate-300">CF 100 Section 1</span>
+          </div>
+
+          <div class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label data-i18n="lblRank" class="block text-xs font-bold text-slate-700 mb-1">Rank (EN / FR)</label>
+              <select id="inp-rank" onchange="updateApp()" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-slate-900 focus:border-slate-900 outline-none">
+                <option value="Pte / Avr">Pte / Avr</option>
+                <option value="Cpl / Cpl" selected>Cpl / Cpl</option>
+                <option value="MCpl / Cplc">MCpl / Cplc</option>
+                <option value="Sgt / Sgt">Sgt / Sgt</option>
+                <option value="WO / Adj">WO / Adj</option>
+                <option value="MWO / Adjum">MWO / Adjum</option>
+                <option value="CWO / Adjuc">CWO / Adjuc</option>
+                <option value="Lt / Lt">Lt / Lt</option>
+                <option value="Capt / Capt">Capt / Capt</option>
+                <option value="Maj / Maj">Maj / Maj</option>
+                <option value="LCol / Lcol">LCol / Lcol</option>
+              </select>
+            </div>
+
+            <div>
+              <label data-i18n="lblName" class="block text-xs font-bold text-slate-700 mb-1">Last Name &amp; Initials</label>
+              <input id="inp-name" type="text" oninput="updateApp()" placeholder="e.g., TREMBLAY, J.M." class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm uppercase focus:ring-2 focus:ring-slate-900 outline-none" />
+            </div>
+
+            <div>
+              <label data-i18n="lblSn" class="block text-xs font-bold text-slate-700 mb-1">Service Number (SN)</label>
+              <input id="inp-sn" type="text" oninput="updateApp()" placeholder="A12 345 678" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono-code uppercase focus:ring-2 focus:ring-slate-900 outline-none" />
+            </div>
+
+            <div>
+              <label data-i18n="lblUnit" class="block text-xs font-bold text-slate-700 mb-1">Component &amp; Home Unit</label>
+              <input id="inp-unit" type="text" oninput="updateApp()" placeholder="e.g., Reg F - 2 RCR (CFB Gagetown)" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-slate-900 outline-none" />
+            </div>
+
+            <div class="sm:col-span-2">
+              <label data-i18n="lblOp" class="block text-xs font-bold text-slate-700 mb-1">Deployed Operation / Task Force &amp; Camp/Post</label>
+              <input id="inp-op" type="text" oninput="updateApp()" placeholder="e.g., OP REASSURANCE - Camp Adazi, Latvia" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-slate-900 outline-none" />
+            </div>
+          </div>
+        </section>
+
+        <!-- Card 2: Deployment & 17-Day Leave Dates -->
+        <section class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="bg-slate-800 text-white px-5 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <i class="fa-solid fa-calendar-days text-amber-400"></i>
+              <h2 data-i18n="sec2" class="text-sm font-bold uppercase tracking-wider">2. Deployment &amp; 17-Day Leave Dates</h2>
+            </div>
+            <span id="badge-deploy-days" class="text-[11px] font-mono-code px-2 py-0.5 rounded bg-slate-700 text-emerald-300">0 Days in Theatre</span>
+          </div>
+
+          <div class="p-5 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label data-i18n="lblCftpoStart" class="block text-xs font-bold text-slate-700 mb-1">CFTPO Deployment Start Date</label>
+                <input id="inp-cftpo-start" type="date" onchange="updateApp()" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-slate-900 outline-none" />
+              </div>
+              <div>
+                <label data-i18n="lblCftpoEnd" class="block text-xs font-bold text-slate-700 mb-1">CFTPO Deployment End Date</label>
+                <input id="inp-cftpo-end" type="date" onchange="updateApp()" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-slate-900 outline-none" />
+              </div>
+            </div>
+
+            <div class="border-t border-slate-100 pt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label data-i18n="lblLeaveStart" class="block text-xs font-bold text-slate-700 mb-1">Leave Start Date (Depart AO Day 1)</label>
+                <input id="inp-leave-start" type="date" onchange="syncReturnDateIfEmpty(); updateApp()" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-slate-900 outline-none" />
+              </div>
+              <div>
+                <label data-i18n="lblLeaveEnd" class="block text-xs font-bold text-slate-700 mb-1">Leave End Date (Re-enter AO Final Day)</label>
+                <input id="inp-leave-end" type="date" onchange="syncReturnDateDefault(); updateApp()" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-slate-900 outline-none" />
+              </div>
+            </div>
+
+            <div class="bg-slate-50 rounded-lg p-3.5 border border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label data-i18n="lblTotalWindow" class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Total Leave Window</label>
+                <div id="calc-total-days" class="text-lg font-extrabold font-mono-code text-slate-900">0 Days</div>
+                <span class="text-[11px] text-slate-500">Target: 17 Days</span>
+              </div>
+              <div>
+                <label data-i18n="lblMissionDays" class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Special Leave (Mission)</label>
+                <input id="inp-mission-days" type="number" min="0" max="30" oninput="updateApp()" class="w-full rounded border border-slate-300 px-2.5 py-1.5 text-sm font-mono-code bg-white" />
+              </div>
+              <div>
+                <label data-i18n="lblTravelDays" class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Authorized Travel Days</label>
+                <input id="inp-travel-days" type="number" min="0" max="10" oninput="updateApp()" class="w-full rounded border border-slate-300 px-2.5 py-1.5 text-sm font-mono-code bg-white" />
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label data-i18n="lblReturnArrival" class="block text-xs font-bold text-slate-700">Actual Flight/Transport Arrival Date Back in Theatre</label>
+                <span data-i18n="aoRuleBadge" class="text-[11px] font-semibold text-red-600">AO No-Go: Out Day 1 / Back Final Day</span>
+              </div>
+              <input id="inp-return-arrival" type="date" onchange="updateApp()" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-slate-900 outline-none" />
+            </div>
+          </div>
+        </section>
+
+        <!-- Card 3: HLTA Option, Route/AO/TFSO, Home Leave Travel & Claim Pack -->
+        <section class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="bg-slate-800 text-white px-5 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <i class="fa-solid fa-earth-americas text-amber-400"></i>
+              <h2 data-i18n="sec3" class="text-sm font-bold uppercase tracking-wider">3. HLTA Option, Route (AO / TFSO) &amp; Allowance</h2>
+            </div>
+            <span class="text-[11px] text-slate-300">CBI 10.21.06</span>
+          </div>
+
+          <div class="p-5 space-y-4">
+            <!-- HLTA Option Selector -->
+            <div>
+              <label data-i18n="lblHltaOption" class="block text-xs font-bold text-slate-700 mb-1.5">Choose HLTA Option</label>
+              <select id="inp-hlta-option" onchange="updateApp()" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-slate-900 outline-none">
+                <option value="THIRD_LOC" selected>Third Location (Capped Allowance)</option>
+                <option value="HOME_LOC">Home Location — No Cap Applies</option>
+              </select>
+              <p id="home-cap-note" class="text-[11px] text-emerald-700 font-medium mt-1 hidden" data-i18n="homeNoCapNote">
+                Home location does not have a cap.
+              </p>
+            </div>
+
+            <!-- Countries X, Y, Z -->
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label data-i18n="lblCountries" class="block text-xs font-bold text-slate-700">Third-Location Countries Visited (In Order)</label>
+                <span id="country-vet-pill" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Auto-Vetted</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <span class="text-[10px] font-bold uppercase text-slate-400 block mb-0.5">Country X</span>
+                  <input id="inp-country-x" type="text" oninput="updateApp()" placeholder="e.g., Spain" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-slate-900 outline-none" />
+                </div>
+                <div>
+                  <span class="text-[10px] font-bold uppercase text-slate-400 block mb-0.5">Country Y</span>
+                  <input id="inp-country-y" type="text" oninput="updateApp()" placeholder="e.g., Portugal" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-slate-900 outline-none" />
+                </div>
+                <div>
+                  <span class="text-[10px] font-bold uppercase text-slate-400 block mb-0.5">Country Z</span>
+                  <input id="inp-country-z" type="text" oninput="updateApp()" placeholder="e.g., Italy" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-slate-900 outline-none" />
+                </div>
+              </div>
+              <p class="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-md px-3 py-2 mt-2" data-i18n="aoOrangeNotice">
+                AO (Poland, Lithuania, Estonia) is No-Go. Orange destinations are No-Go / transit under the new TFSO. NOIT is not required on our end.
+              </p>
+            </div>
+
+            <!-- Home Leave Travel Block -->
+            <div class="border-t border-slate-100 pt-3 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 data-i18n="homeLeaveTitle" class="text-xs font-extrabold uppercase tracking-wider text-slate-800">Home Leave Travel (PSP)</h3>
+                <span class="text-[11px] font-semibold text-slate-600" data-i18n="homeLeaveDaysNote">Canada: 3 travel days • NOK: &le; max (TBD)</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label data-i18n="lblHomeDest" class="block text-xs font-bold text-slate-700 mb-1">Home Leave Destination</label>
+                  <select id="inp-home-dest" onchange="updateApp()" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
+                    <option value="HOME">Home</option>
+                    <option value="NOK">NOK Home</option>
+                    <option value="PREV_DUTY">Previous Place of Duty</option>
+                  </select>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-[11px] text-slate-700 flex flex-col justify-center" data-i18n="homeLeaveSummary">
+                  <span>Booked by PSP — no reimbursement. Boarding passes not required.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- NOK & Leave Address -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-100">
+              <div>
+                <label data-i18n="lblNok" class="block text-xs font-bold text-slate-700 mb-1">Next of Kin (NOK) Name, Relation &amp; Phone</label>
+                <input id="inp-nok" type="text" oninput="updateApp()" placeholder="e.g., Tremblay, S. (Spouse) - 613-555-0199" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-slate-900 outline-none" />
+              </div>
+              <div>
+                <label data-i18n="lblAddress" class="block text-xs font-bold text-slate-700 mb-1">Primary Leave Address &amp; Contact Phone</label>
+                <input id="inp-address" type="text" oninput="updateApp()" placeholder="e.g., Hotel Sol, Madrid / +34 91 555 0100" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-slate-900 outline-none" />
+              </div>
+            </div>
+
+            <!-- Booking Method -->
+            <div class="pt-2 border-t border-slate-100">
+              <label data-i18n="lblBooking" class="block text-xs font-bold text-slate-700 mb-2">Travel Booking Method</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="flex items-start gap-2.5 p-3 rounded-lg border border-slate-300 cursor-pointer hover:bg-slate-50 transition">
+                  <input type="radio" name="bookingMethod" value="SELF" checked onchange="updateApp()" class="mt-1 accent-slate-900" />
+                  <div>
+                    <span class="block text-xs font-bold text-slate-900">Self-Booked Third Location</span>
+                    <span class="block text-[11px] text-slate-500">Standard for 3rd location (CBI 10.21.06).</span>
+                  </div>
+                </label>
+                <label class="flex items-start gap-2.5 p-3 rounded-lg border border-slate-300 cursor-pointer hover:bg-slate-50 transition">
+                  <input type="radio" name="bookingMethod" value="PSP" onchange="updateApp()" class="mt-1 accent-slate-900" />
+                  <div>
+                    <span class="block text-xs font-bold text-slate-900">PSP Booked (Home Leave)</span>
+                    <span class="block text-[11px] text-slate-500">Booked by PSP; no reimbursement.</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Travelling With Another CAF Member -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-50 p-3 rounded-lg border border-slate-200">
+              <div>
+                <span data-i18n="lblCompanion" class="block text-xs font-bold text-slate-800">Travelling With Another CAF Member?</span>
+                <span class="block text-[11px] text-slate-500">CBI 10.21.04(9) separate-invoice rule.</span>
+              </div>
+              <select id="inp-companion" onchange="updateApp()" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-bold bg-white">
+                <option value="NO" selected>No</option>
+                <option value="YES">Yes</option>
+              </select>
+            </div>
+
+            <!-- Financials & 90% Substantiation Rule -->
+            <div class="pt-2 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label data-i18n="lblCeiling" class="block text-[11px] font-bold text-slate-700 mb-1">Theatre 3rd-Loc Ceiling (CAD $)</label>
+                <input id="inp-ceiling" type="number" min="0" step="50" oninput="updateApp()" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono-code focus:ring-2 focus:ring-slate-900 outline-none" />
+              </div>
+              <div>
+                <label data-i18n="lblSpend" class="block text-[11px] font-bold text-slate-700 mb-1">Est. Eligible Spend (CAD $)</label>
+                <input id="inp-spend" type="number" min="0" step="50" oninput="updateApp()" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono-code focus:ring-2 focus:ring-slate-900 outline-none" />
+              </div>
+              <div class="bg-slate-900 text-white rounded-lg p-2.5 flex flex-col justify-center">
+                <span class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">90% Min Substantiation</span>
+                <span id="calc-90-pct" class="text-base font-extrabold font-mono-code text-amber-400">$0.00</span>
+                <span id="calc-90-status" class="text-[10px] text-emerald-400 font-semibold">Meets 90% Rule</span>
+              </div>
+            </div>
+
+            <!-- Claim Pack Checklist -->
+            <div class="border-t border-slate-100 pt-3">
+              <h3 data-i18n="claimPackTitle" class="text-xs font-extrabold uppercase tracking-wider text-slate-800 mb-2">Claim Pack Checklist</h3>
+              <ul class="space-y-1.5 text-xs text-slate-700">
+                <li class="flex items-center justify-between bg-slate-50 px-3 py-1.5 rounded border border-slate-200">
+                  <span data-i18n="cpProof">Proof of reaching destination</span>
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-200 text-slate-700">N/R</span>
+                </li>
+                <li class="flex items-center justify-between bg-slate-50 px-3 py-1.5 rounded border border-slate-200">
+                  <span data-i18n="cpDcba">DCBA approvals for unusual modes of transportation</span>
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-200 text-slate-700">N/R</span>
+                </li>
+                <li class="flex items-center justify-between bg-slate-50 px-3 py-1.5 rounded border border-slate-200">
+                  <span data-i18n="cpNoit">NOIT</span>
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-200 text-slate-700">N/R</span>
+                </li>
+                <li class="flex items-center justify-between bg-slate-50 px-3 py-1.5 rounded border border-slate-200">
+                  <span data-i18n="cpBoarding">Boarding passes (HLTA)</span>
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-200 text-slate-700">N/R</span>
+                </li>
+                <li class="bg-emerald-50 px-3 py-2 rounded border border-emerald-200 text-[11px] text-emerald-900" data-i18n="cpSubmitNote">
+                  Member may bring receipts in if desired; scanned or photographed documents may be emailed (within 5 days of return per JAN24 itinerary).
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bottom CTA -->
+        <div class="flex flex-wrap justify-end gap-3">
+          <button onclick="switchTab(3)" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-bold bg-white border border-slate-300 hover:bg-slate-50 text-slate-900 transition cursor-pointer">
+            <i class="fa-solid fa-route"></i>
+            <span data-i18n="goItinerary">Open Itinerary Log (ARDC)</span>
+          </button>
+          <button onclick="switchTab(2)" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-bold bg-slate-900 hover:bg-slate-800 text-white shadow-md transition cursor-pointer">
+            <span data-i18n="goCf100">View Signature-Ready CF 100 &amp; 4-Gate Tracker</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN (5 cols): Real-Time Policy & Compliance Audit Engine -->
+      <aside class="lg:col-span-5 space-y-4 lg:sticky lg:top-28">
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="bg-slate-900 text-white px-5 py-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-shield-halved text-red-500"></i>
+              <h2 data-i18n="auditTitle" class="text-sm font-bold uppercase tracking-wider">Live HLTA Policy Audit</h2>
+            </div>
+            <span id="audit-score-pill" class="text-xs font-mono-code font-bold px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">6/6 Checks</span>
+          </div>
+
+          <div id="audit-cards-container" class="p-4 space-y-3"></div>
+
+          <div class="bg-slate-50 border-t border-slate-200 px-5 py-3.5 text-xs space-y-1.5">
+            <div class="flex justify-between">
+              <span class="text-slate-600 font-medium">Post-Return Receipt Deadline (10 Days):</span>
+              <span id="summary-claim-deadline" class="font-mono-code font-bold text-red-700">—</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-600 font-medium">Earliest Eligible Leave Start (+30d):</span>
+              <span id="summary-earliest-leave" class="font-mono-code font-semibold text-slate-800">—</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-600 font-medium">Latest Eligible Leave End (-30d):</span>
+              <span id="summary-latest-leave" class="font-mono-code font-semibold text-slate-800">—</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: SIGNATURE-READY CF 100 & 4-GATE VISUAL MILESTONE TRACKER      -->
+    <!-- ===================================================================== -->
+    <div id="view-2" class="hidden space-y-8">
+
+      <!-- 4-Gate Visual Milestone Tracker (Hidden on Print) -->
+      <section class="no-print bg-white rounded-xl border border-slate-200 shadow-sm p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">End-to-End HLTA Approval &amp; Claim Gates</h2>
+            <p class="text-xs text-slate-500">Step 5 (HLTA): S1 uploads forms to M drive → OR verifies → email sent to Travel Supervisors.</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg bg-red-50 text-red-700 border border-red-200">
+            <i class="fa-solid fa-clock"></i>
+            <span>Claim Deadline: <strong id="gate-deadline-badge">—</strong></span>
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <div class="rounded-xl border-2 border-slate-900 bg-slate-50 p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2 py-0.5 rounded text-[11px] font-extrabold bg-slate-900 text-white">GATE 1 / STEP 5</span>
+                <i class="fa-solid fa-file-circle-check text-slate-900 text-lg"></i>
+              </div>
+              <h3 class="text-sm font-bold text-slate-900">S1 M-Drive, OR &amp; Travel Supervisors</h3>
+              <p class="text-xs text-slate-600 mt-1" data-i18n="step5Hlta">
+                For HLTA, forms are uploaded to the M drive by the S1 in charge of the unit's HLTA, verified by OR, then an email is sent to Travel Supervisors advising member(s) are ready to be actioned.
+              </p>
+            </div>
+            <div class="mt-3 pt-2 border-t border-slate-200 text-[11px] font-semibold text-slate-700">
+              Target: <span id="gate1-target">&ge; 21 days pre-leave</span>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-slate-300 bg-white p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2 py-0.5 rounded text-[11px] font-extrabold bg-slate-700 text-white">GATE 2</span>
+                <i class="fa-solid fa-signature text-slate-700 text-lg"></i>
+              </div>
+              <h3 class="text-sm font-bold text-slate-900">CO / Approving Authority</h3>
+              <p class="text-xs text-slate-600 mt-1">Commanding Officer signs CF 100 authorizing absence, route, and CBI 10.21 rules.</p>
+            </div>
+            <div class="mt-3 pt-2 border-t border-slate-200 text-[11px] font-semibold text-slate-700">Output: Signed Leave Pass</div>
+          </div>
+
+          <div class="rounded-xl border border-amber-300 bg-amber-50/50 p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2 py-0.5 rounded text-[11px] font-extrabold bg-amber-600 text-white">GATE 3</span>
+                <i class="fa-solid fa-plane-departure text-amber-600 text-lg"></i>
+              </div>
+              <h3 class="text-sm font-bold text-slate-900">Travel &amp; Exact Return</h3>
+              <p class="text-xs text-slate-600 mt-1">Out of AO Day 1; not back until final day. Keep itemized receipts (separate insurance).</p>
+            </div>
+            <div class="mt-3 pt-2 border-t border-amber-200 text-[11px] font-bold text-amber-900">
+              Return Lock: <span id="gate3-return-date">—</span>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-red-300 bg-red-50/50 p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2 py-0.5 rounded text-[11px] font-extrabold bg-red-600 text-white">GATE 4</span>
+                <i class="fa-solid fa-receipt text-red-600 text-lg"></i>
+              </div>
+              <h3 class="text-sm font-bold text-slate-900">Post-Return Claim</h3>
+              <p class="text-xs text-slate-600 mt-1">Email scanned/photographed claim docs (or bring walk-in receipts) within 5 days per JAN24 itinerary.</p>
+            </div>
+            <div class="mt-3 pt-2 border-t border-red-200 text-[11px] font-bold text-red-700">
+              Cutoff: <span id="gate4-cutoff-date">—</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Printable CF 100 Form Wrapper -->
+      <div id="print-area-wrapper" class="max-w-4xl mx-auto">
+        <div class="no-print flex items-center justify-between mb-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">
+            <i class="fa-solid fa-file-lines mr-1"></i> Official Form Preview — Ready for Signature &amp; Printing
+          </span>
+          <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-red-600 hover:bg-red-500 text-white shadow-sm cursor-pointer">
+            <i class="fa-solid fa-print"></i>
+            <span>Print / Save as PDF</span>
+          </button>
+        </div>
+
+        <div class="cf100-sheet p-5 sm:p-7 text-slate-900">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b-2 border-slate-900 pb-3 mb-3 gap-2">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 border-2 border-slate-900 flex items-center justify-center font-black text-lg">
+                <i class="fa-brands fa-canadian-maple-leaf"></i>
+              </div>
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-widest text-slate-600">National Defence / Défense nationale</p>
+                <h2 class="text-base sm:text-lg font-black uppercase tracking-tight text-slate-900">Canadian Forces Leave Request / Authorization</h2>
+                <p class="text-[11px] font-semibold text-slate-700">Demande / Autorisation de congé des Forces canadiennes</p>
+              </div>
+            </div>
+            <div class="text-left sm:text-right">
+              <span class="inline-block border-2 border-slate-900 px-2.5 py-1 font-mono-code text-sm font-black">CF 100</span>
+              <p class="text-[10px] font-mono-code text-slate-600 mt-1">HLTA 3RD-LOC MODULE</p>
+            </div>
+          </div>
+
+          <div class="bg-slate-900 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1">
+            Part 1 — Member &amp; Deployment Particulars / Renseignements sur le militaire
+          </div>
+          <div class="grid grid-cols-12 border-l border-t border-slate-900 mb-3">
+            <div class="col-span-4 cf100-cell"><span class="cf100-label">1. Service Number / Matricule</span><div id="cf-sn" class="cf100-val">—</div></div>
+            <div class="col-span-3 cf100-cell"><span class="cf100-label">2. Rank / Grade</span><div id="cf-rank" class="cf100-val">—</div></div>
+            <div class="col-span-5 cf100-cell"><span class="cf100-label">3. Last Name &amp; Initials / Nom et initiales</span><div id="cf-name" class="cf100-val">—</div></div>
+            <div class="col-span-6 cf100-cell"><span class="cf100-label">4. Component &amp; Home Unit / Élément et unité</span><div id="cf-unit" class="cf100-val">—</div></div>
+            <div class="col-span-6 cf100-cell"><span class="cf100-label">5. Deployed Operation &amp; Location / Opération</span><div id="cf-op" class="cf100-val">—</div></div>
+            <div class="col-span-12 cf100-cell bg-slate-50"><span class="cf100-label">6. CFTPO Deployment Period / Période de déploiement</span><div id="cf-cftpo" class="cf100-val">—</div></div>
+          </div>
+
+          <div class="bg-slate-900 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1">
+            Part 2 — Leave Request &amp; Day Breakdown / Demande de congé et ventilation
+          </div>
+          <div class="grid grid-cols-12 border-l border-t border-slate-900 mb-3">
+            <div class="col-span-6 cf100-cell"><span class="cf100-label">7. Leave Type / Genre de congé</span><div class="cf100-val">SPECIAL LEAVE (MISSION) + HLTA TRAVEL</div></div>
+            <div class="col-span-6 cf100-cell"><span class="cf100-label">8. Policy Authority / Autorité</span><div id="cf-authority" class="cf100-val">CBI 10.21.06 (3RD LOCATION HLTA)</div></div>
+            <div class="col-span-4 cf100-cell"><span class="cf100-label">9. First Day of Leave (Depart AO)</span><div id="cf-leave-start" class="cf100-val">—</div></div>
+            <div class="col-span-4 cf100-cell"><span class="cf100-label">10. Last Day of Leave (Re-enter AO)</span><div id="cf-leave-end" class="cf100-val">—</div></div>
+            <div class="col-span-4 cf100-cell bg-slate-50"><span class="cf100-label">11. Total Absence &amp; Split / Total</span><div id="cf-days-split" class="cf100-val">—</div></div>
+          </div>
+
+          <div class="bg-slate-900 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1">
+            Part 3 — Foreign Travel &amp; Contact Details / Déplacement à l'étranger
+          </div>
+          <div class="grid grid-cols-12 border-l border-t border-slate-900 mb-3">
+            <div class="col-span-12 cf100-cell"><span class="cf100-label">12. Authorized Countries / Pays autorisés</span><div id="cf-countries" class="cf100-val">—</div></div>
+            <div class="col-span-6 cf100-cell"><span class="cf100-label">13. Primary Address &amp; Phone on Leave / Adresse en congé</span><div id="cf-address" class="cf100-val">—</div></div>
+            <div class="col-span-6 cf100-cell"><span class="cf100-label">14. Emergency Contact (NOK) / Plus proche parent</span><div id="cf-nok" class="cf100-val">—</div></div>
+          </div>
+
+          <div class="bg-slate-900 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1">
+            Part 4 — Administrative Remarks &amp; Mandatory Attestations / Observations et attestation
+          </div>
+          <div class="border border-slate-900 p-3 mb-3 space-y-2 text-[11px] leading-snug">
+            <div id="cf-remarks" class="font-mono-code text-xs bg-slate-50 p-2.5 border border-slate-300 text-slate-900">—</div>
+            <p class="text-slate-700">
+              <strong>Member Attestation (QR&amp;O 17.04 / CBI 10.21):</strong> I certify that I have read and understand theatre HLTA directives, AO No-Go / TFSO restrictions, and the requirement to return on the exact leave end date (<span id="cf-attest-return" class="font-mono-code font-bold">—</span>). Claim deadline: <span id="cf-attest-deadline" class="font-mono-code font-bold">—</span>.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-12 border-l border-t border-slate-900">
+            <div class="col-span-4 cf100-cell h-20 flex flex-col justify-between">
+              <span class="cf100-label">15. Signature of Applicant / Signature du demandeur</span>
+              <div class="border-t border-slate-400 pt-1 text-[10px] text-slate-500 flex justify-between"><span>Member Signature</span><span>Date</span></div>
+            </div>
+            <div class="col-span-4 cf100-cell h-20 flex flex-col justify-between bg-slate-50/70">
+              <span class="cf100-label">16. Gate 1 — M-Drive / OR Verification</span>
+              <div class="border-t border-slate-400 pt-1 text-[10px] text-slate-500 flex justify-between"><span>S1 / OR Initials</span><span>Date</span></div>
+            </div>
+            <div class="col-span-4 cf100-cell h-20 flex flex-col justify-between">
+              <span class="cf100-label">17. Gate 2 — Approving Authority / Autorité</span>
+              <div class="border-t border-slate-400 pt-1 text-[10px] text-slate-500 flex justify-between"><span>CO / Delegated Officer</span><span>Date</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="no-print max-w-4xl mx-auto flex justify-between items-center pt-2">
+        <button onclick="switchTab(1)" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold bg-white border border-slate-300 hover:bg-slate-50 text-slate-800 shadow-sm transition cursor-pointer">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Back to Intake &amp; Policy Audit</span>
+        </button>
+        <span class="text-xs text-slate-500">Generated by Op REASSURANCE Latvia PSP HLTA Planner</span>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 3: HLTA TRAVEL ITINERARY / ITINÉRAIRE DE VOYAGE DE L'ARDC       -->
+    <!-- ===================================================================== -->
+    <div id="view-3" class="hidden max-w-6xl mx-auto space-y-4">
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b-2 border-slate-900 pb-3 gap-2">
+          <div>
+            <h2 class="text-lg font-black uppercase text-slate-900">HLTA Travel Itinerary / Itinéraire de voyage de l'ARDC</h2>
+            <p class="text-xs text-slate-600">Revised / Révisé en JAN24 • Complete remaining member fields below.</p>
+          </div>
+          <div class="no-print flex items-center gap-2">
+            <button onclick="addItineraryLeg()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white hover:bg-slate-800 cursor-pointer">+ Add Leg</button>
+            <button onclick="window.print()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-red-600 text-white hover:bg-red-500 cursor-pointer">Print Itinerary</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div><label class="cf100-label">SERVICE NO./NO MATRICULE</label><input id="it-sn" type="text" class="w-full border border-slate-300 rounded px-2.5 py-1.5 text-xs font-mono-code" /></div>
+          <div><label class="cf100-label">RANK/GRADE</label><input id="it-rank" type="text" class="w-full border border-slate-300 rounded px-2.5 py-1.5 text-xs" /></div>
+          <div><label class="cf100-label">SURNAME/NOM</label><input id="it-surname" type="text" class="w-full border border-slate-300 rounded px-2.5 py-1.5 text-xs uppercase" /></div>
+          <div><label class="cf100-label">INITIALS/INITIALES</label><input id="it-initials" type="text" class="w-full border border-slate-300 rounded px-2.5 py-1.5 text-xs uppercase" /></div>
+          <div><label class="cf100-label">Op REASSURANCE</label><input id="it-op" type="text" value="Op REASSURANCE" class="w-full border border-slate-300 rounded px-2.5 py-1.5 text-xs" /></div>
+          <div><label class="cf100-label">OP/OP-HMCS/NCSM</label><input id="it-hmcs" type="text" class="w-full border border-slate-300 rounded px-2.5 py-1.5 text-xs" /></div>
+        </div>
+
+        <div class="overflow-x-auto border border-slate-300 rounded-lg">
+          <table class="w-full text-xs border-collapse">
+            <thead class="bg-slate-900 text-white">
+              <tr>
+                <th class="p-2 text-left border border-slate-700">Leg / Direction</th>
+                <th class="p-2 text-left border border-slate-700">Place/Lieu</th>
+                <th class="p-2 text-left border border-slate-700">Date/Date (dd/mm)</th>
+                <th class="p-2 text-left border border-slate-700">Time/Temps (hh:mm)</th>
+                <th class="p-2 text-left border border-slate-700">Method of Travel/Méthode de voyage</th>
+                <th class="p-2 text-left border border-slate-700">Cost/Coût</th>
+                <th class="p-2 text-left border border-slate-700">Currency/Devise</th>
+                <th class="p-2 text-left border border-slate-700">Receipt No./Reçu No.</th>
+              </tr>
+            </thead>
+            <tbody id="itinerary-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-lg p-4 text-[11px] text-slate-700 space-y-2">
+          <p><strong>1.</strong> If PMV used for travel to/from/to airport/home/airport, please provide a Google map showing the mileage. Mileage will be compensated at the low kilometric rate: <a class="underline text-blue-700" href="https://www.njc-cnm.gc.ca/directive/d2/v278/s762/en#s762-tc-tm" target="_blank" rel="noopener">EN</a> / <a class="underline text-blue-700" href="https://www.njc-cnm.gc.ca/directive/d2/v278/s762/fr" target="_blank" rel="noopener">FR</a>.</p>
+          <p><strong>2.</strong> Receipts/Reçu: Actual receipts required; credit cards/statutory declarations cannot replace actual receipts. Number receipts to match Receipt No. and include FX proof if non-CAD (<a class="underline text-blue-700" href="http://xrs-stc.forces.mil.ca/currencies-devises/en/" target="_blank" rel="noopener">EN</a> / <a class="underline text-blue-700" href="http://xrs-stc.forces.mil.ca/currencies-devises/fr/" target="_blank" rel="noopener">FR</a>).</p>
+          <p><strong>3.</strong> Claim documents are to be scanned and emailed back to this mailbox within <strong>5 days</strong> of return to post (walk-in receipts optional per HLTA stakeholder guidance).</p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    const I18N = {
+      en: {
+        appTitle: 'Op REASSURANCE Latvia PSP HLTA Planner *For Educational Purposes Only*',
+        appSubtitle: 'Plan and check your HLTA — offline, on your device.',
+        loadSample: 'Load Sample Deployment Data',
+        clearForm: 'Clear Form',
+        printCf100: 'Print / Export CF 100',
+        tab1: 'Intake & Policy Audit',
+        tab2: 'Signature-Ready CF 100 & Gate Tracker',
+        tab3: 'Itinerary Log (ARDC)',
+        guideTitle: 'First-Time Deployer Quick Guide',
+        guideBody: 'Enter your CFTPO dates, 17-day leave window, and third-location itinerary. NOIT is not required on our end; AO (Poland, Lithuania, Estonia) is No-Go, and Orange destinations are No-Go / transit under the new TFSO.',
+        sec1: '1. Member & Deployment Identification',
+        sec2: '2. Deployment & 17-Day Leave Dates',
+        sec3: '3. HLTA Option, Route (AO / TFSO) & Allowance',
+        lblRank: 'Rank (EN / FR)', lblName: 'Last Name & Initials', lblSn: 'Service Number (SN)', lblUnit: 'Component & Home Unit', lblOp: 'Deployed Operation / Task Force & Camp/Post',
+        lblCftpoStart: 'CFTPO Deployment Start Date', lblCftpoEnd: 'CFTPO Deployment End Date',
+        lblLeaveStart: 'Leave Start Date (Depart AO Day 1)', lblLeaveEnd: 'Leave End Date (Re-enter AO Final Day)',
+        lblTotalWindow: 'Total Leave Window', lblMissionDays: 'Special Leave (Mission)', lblTravelDays: 'Authorized Travel Days',
+        lblReturnArrival: 'Actual Flight/Transport Arrival Date Back in Theatre', aoRuleBadge: 'AO No-Go: Out Day 1 / Back Final Day',
+        lblHltaOption: 'Choose HLTA Option', homeNoCapNote: 'Home location does not have a cap.',
+        lblCountries: 'Third-Location Countries Visited (In Order)',
+        aoOrangeNotice: 'AO (Poland, Lithuania, Estonia) is No-Go. Orange destinations are No-Go / transit under the new TFSO. NOIT is not required on our end.',
+        homeLeaveTitle: 'Home Leave Travel (PSP)', homeLeaveDaysNote: 'Canada: 3 travel days • NOK: ≤ max (TBD)', lblHomeDest: 'Home Leave Destination',
+        homeLeaveSummary: 'Booked by PSP — no reimbursement. Boarding passes not required.',
+        lblNok: 'Next of Kin (NOK) Name, Relation & Phone', lblAddress: 'Primary Leave Address & Contact Phone', lblBooking: 'Travel Booking Method',
+        lblCompanion: 'Travelling With Another CAF Member?', lblCeiling: 'Theatre 3rd-Loc Ceiling (CAD $)', lblSpend: 'Est. Eligible Spend (CAD $)',
+        claimPackTitle: 'Claim Pack Checklist', cpProof: 'Proof of reaching destination', cpDcba: 'DCBA approvals for unusual modes of transportation',
+        cpNoit: 'NOIT', cpBoarding: 'Boarding passes (HLTA)',
+        cpSubmitNote: 'Member may bring receipts in if desired; scanned or photographed documents may be emailed (within 5 days of return per JAN24 itinerary).',
+        goItinerary: 'Open Itinerary Log (ARDC)', goCf100: 'View Signature-Ready CF 100 & 4-Gate Tracker', auditTitle: 'Live HLTA Policy Audit',
+        step5Hlta: "For HLTA, forms are uploaded to the M drive by the S1 in charge of the unit's HLTA, verified by OR, then an email is sent to Travel Supervisors advising member(s) are ready to be actioned."
+      },
+      fr: {
+        appTitle: 'Planificateur ARDC PSP Lettonie Op REASSURANCE *À des fins éducatives seulement*',
+        appSubtitle: 'Planifiez et vérifiez votre ARDC — hors ligne, sur votre appareil.',
+        loadSample: 'Charger des données exemples',
+        clearForm: 'Effacer le formulaire',
+        printCf100: 'Imprimer / Exporter CF 100',
+        tab1: 'Saisie et audit des politiques',
+        tab2: 'CF 100 et suivi des étapes',
+        tab3: 'Itinéraire de voyage (ARDC)',
+        guideTitle: 'Guide rapide du militaire déployé',
+        guideBody: "Saisissez vos dates CFTPO, la fenêtre de 17 jours et l'itinéraire. L'AVD n'est pas requis de notre côté ; la ZO (Pologne, Lituanie, Estonie) est interdite et les destinations orange sont interdites / transit (nouvelle OFST).",
+        sec1: '1. Identification du militaire et du déploiement',
+        sec2: '2. Dates de déploiement et de congé (17 jours)',
+        sec3: '3. Option ARDC, itinéraire (ZO / OFST) et indemnité',
+        lblRank: 'Grade (EN / FR)', lblName: 'Nom et initiales', lblSn: 'Numéro matricule', lblUnit: "Élément et unité d'attache", lblOp: 'Opération / Force opérationnelle et camp',
+        lblCftpoStart: 'Début du déploiement (CFTPO)', lblCftpoEnd: 'Fin du déploiement (CFTPO)',
+        lblLeaveStart: 'Début du congé (hors ZO jour 1)', lblLeaveEnd: 'Fin du congé (retour ZO dernier jour)',
+        lblTotalWindow: 'Fenêtre totale', lblMissionDays: 'Congé spécial (mission)', lblTravelDays: 'Jours de voyage autorisés',
+        lblReturnArrival: 'Arrivée réelle au théâtre', aoRuleBadge: 'ZO interdite : sortie J1 / retour dernier jour',
+        lblHltaOption: "Choisir l'option ARDC", homeNoCapNote: "Le lieu de résidence n'a pas de plafond.",
+        lblCountries: "Pays visités (dans l'ordre)",
+        aoOrangeNotice: 'La ZO (Pologne, Lituanie, Estonie) est interdite. Destinations orange : interdites / transit (nouvelle OFST). AVD non requis.',
+        homeLeaveTitle: 'Voyage de congé au domicile (PSP)', homeLeaveDaysNote: 'Canada : 3 jours • PP : ≤ max (à confirmer)', lblHomeDest: 'Destination du congé au domicile',
+        homeLeaveSummary: "Réservé par PSP — aucun remboursement. Cartes d'embarquement non requises.",
+        lblNok: 'Plus proche parent (nom, lien, tél.)', lblAddress: 'Adresse principale et téléphone en congé', lblBooking: 'Mode de réservation',
+        lblCompanion: 'Voyage avec un autre militaire des FAC ?', lblCeiling: 'Plafond théâtre (CAD $)', lblSpend: 'Dépenses admissibles est. (CAD $)',
+        claimPackTitle: 'Liste de vérification de réclamation', cpProof: "Preuve d'arrivée à destination", cpDcba: 'Approbations DCBA pour modes inhabituels',
+        cpNoit: 'AVD', cpBoarding: "Cartes d'embarquement (ARDC)",
+        cpSubmitNote: "Le militaire peut apporter ses reçus s'il le souhaite ; les documents numérisés ou photographiés peuvent être envoyés par courriel (dans les 5 jours).",
+        goItinerary: "Ouvrir l'itinéraire (ARDC)", goCf100: 'Voir le CF 100 et le suivi des étapes', auditTitle: 'Audit de politique ARDC en direct',
+        step5Hlta: "Pour l'ARDC, le S1 responsable téléverse les formulaires sur le lecteur M, le BO les vérifie, puis un courriel est envoyé aux superviseurs des voyages."
+      }
+    };
+
+    let currentLang = 'en';
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.getElementById('lang-en').className = lang === 'en'
+        ? 'px-2.5 py-1.5 rounded-md text-xs font-bold bg-white text-slate-900 cursor-pointer'
+        : 'px-2.5 py-1.5 rounded-md text-xs font-bold text-slate-300 hover:text-white cursor-pointer';
+      document.getElementById('lang-fr').className = lang === 'fr'
+        ? 'px-2.5 py-1.5 rounded-md text-xs font-bold bg-white text-slate-900 cursor-pointer'
+        : 'px-2.5 py-1.5 rounded-md text-xs font-bold text-slate-300 hover:text-white cursor-pointer';
+
+      const dict = I18N[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      updateApp();
+    }
+
+    const RESTRICTED_COUNTRIES = [
+      'russia', 'russian federation', 'belarus', 'ukraine', 'iran', 'north korea',
+      'dprk', 'syria', 'afghanistan', 'iraq', 'yemen', 'libya', 'somalia', 'sudan',
+      'south sudan', 'mali', 'central african republic', 'venezuela', 'myanmar', 'haiti'
+    ];
+    const AO_NO_GO_COUNTRIES = ['poland', 'pologne', 'lithuania', 'lituanie', 'estonia', 'estonie'];
+    const ORANGE_TRANSIT_COUNTRIES = ['orange'];
+
+    function parseLocalDate(str) {
+      if (!str) return null;
+      const p = str.split('-');
+      return p.length === 3 ? new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])) : null;
+    }
+    function formatYMD(d) {
+      if (!d || isNaN(d.getTime())) return '—';
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    function addDays(d, n) {
+      if (!d) return null;
+      const c = new Date(d.getTime());
+      c.setDate(c.getDate() + n);
+      return c;
+    }
+    function inclusiveDays(a, b) {
+      return (!a || !b) ? 0 : Math.round((b - a) / 86400000) + 1;
+    }
+    function diffDays(a, b) {
+      return (!a || !b) ? null : Math.round((b - a) / 86400000);
+    }
+
+    function switchTab(tabNum) {
+      [1, 2, 3].forEach(n => {
+        document.getElementById(`view-${n}`).classList.toggle('hidden', n !== tabNum);
+        const btn = document.getElementById(`tab-btn-${n}`);
+        btn.className = n === tabNum
+          ? 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-slate-900 shadow-sm flex items-center gap-2 transition cursor-pointer'
+          : 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800/70 flex items-center gap-2 transition cursor-pointer';
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function syncReturnDateDefault() {
+      const le = document.getElementById('inp-leave-end').value;
+      if (le) document.getElementById('inp-return-arrival').value = le;
+    }
+    function syncReturnDateIfEmpty() {
+      const ls = document.getElementById('inp-leave-start').value;
+      const leEl = document.getElementById('inp-leave-end');
+      if (ls && !leEl.value) {
+        leEl.value = formatYMD(addDays(parseLocalDate(ls), 16));
+        document.getElementById('inp-return-arrival').value = leEl.value;
+      }
+    }
+
+    function addItineraryLeg() {
+      const tbody = document.getElementById('itinerary-tbody');
+      ['Depart/Partir', 'Arrive/Arriver'].forEach(dir => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="p-1.5 border border-slate-200 font-semibold">${dir}</td>
+          <td class="p-1.5 border border-slate-200"><input type="text" class="w-full border border-slate-300 rounded px-2 py-1" /></td>
+          <td class="p-1.5 border border-slate-200"><input type="text" placeholder="dd/mm" class="w-full border border-slate-300 rounded px-2 py-1 font-mono-code" /></td>
+          <td class="p-1.5 border border-slate-200"><input type="text" placeholder="hh:mm" class="w-full border border-slate-300 rounded px-2 py-1 font-mono-code" /></td>
+          <td class="p-1.5 border border-slate-200">
+            <select class="w-full border border-slate-300 rounded px-1.5 py-1 bg-white">
+              <option value="">Select/Sélectionner</option>
+              <option>Air / Avion</option>
+              <option>Rail / Train</option>
+              <option>PMV / Véhicule privé</option>
+              <option>Bus / Autocar</option>
+            </select>
+          </td>
+          <td class="p-1.5 border border-slate-200"><input type="number" step="0.01" class="w-full border border-slate-300 rounded px-2 py-1 font-mono-code" /></td>
+          <td class="p-1.5 border border-slate-200"><input type="text" placeholder="CAD/EUR" class="w-full border border-slate-300 rounded px-2 py-1 uppercase" /></td>
+          <td class="p-1.5 border border-slate-200"><input type="text" class="w-full border border-slate-300 rounded px-2 py-1 font-mono-code" /></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function loadSampleData() {
+      document.getElementById('inp-rank').value = 'Cpl / Cpl';
+      document.getElementById('inp-name').value = 'TREMBLAY, J.M.';
+      document.getElementById('inp-sn').value = 'B48 912 304';
+      document.getElementById('inp-unit').value = 'Reg F — 2 RCR (CFB Gagetown)';
+      document.getElementById('inp-op').value = 'OP REASSURANCE — Camp Adazi, Latvia';
+      document.getElementById('inp-cftpo-start').value = '2026-07-01';
+      document.getElementById('inp-cftpo-end').value = '2026-12-27';
+      document.getElementById('inp-leave-start').value = '2026-10-05';
+      document.getElementById('inp-leave-end').value = '2026-10-21';
+      document.getElementById('inp-return-arrival').value = '2026-10-21';
+      document.getElementById('inp-mission-days').value = 14;
+      document.getElementById('inp-travel-days').value = 3;
+      document.getElementById('inp-hlta-option').value = 'THIRD_LOC';
+      document.getElementById('inp-country-x').value = 'Spain';
+      document.getElementById('inp-country-y').value = 'Portugal';
+      document.getElementById('inp-country-z').value = 'Italy';
+      document.getElementById('inp-nok').value = 'Tremblay, S. (Spouse) — 506-555-0184';
+      document.getElementById('inp-address').value = 'Hotel Catalonia Plaza, Madrid / +34 91 555 0142';
+      document.querySelector('input[name="bookingMethod"][value="SELF"]').checked = true;
+      document.getElementById('inp-companion').value = 'NO';
+      document.getElementById('inp-ceiling').value = 3200;
+      document.getElementById('inp-spend').value = 3050;
+      updateApp();
+    }
+
+    function clearFormData() {
+      ['inp-name','inp-sn','inp-unit','inp-op','inp-cftpo-start','inp-cftpo-end','inp-leave-start','inp-leave-end','inp-return-arrival','inp-country-x','inp-country-y','inp-country-z','inp-nok','inp-address'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+      document.getElementById('inp-mission-days').value = 0;
+      document.getElementById('inp-travel-days').value = 0;
+      document.getElementById('inp-ceiling').value = 3200;
+      document.getElementById('inp-spend').value = 0;
+      updateApp();
+    }
+
+    function updateApp() {
+      const rank = document.getElementById('inp-rank').value;
+      const name = (document.getElementById('inp-name').value || '').trim().toUpperCase();
+      const sn = (document.getElementById('inp-sn').value || '').trim().toUpperCase();
+      const unit = (document.getElementById('inp-unit').value || '').trim();
+      const op = (document.getElementById('inp-op').value || '').trim();
+      const hltaOption = document.getElementById('inp-hlta-option').value;
+      const homeDest = document.getElementById('inp-home-dest').value;
+
+      document.getElementById('home-cap-note').classList.toggle('hidden', hltaOption !== 'HOME_LOC');
+
+      const cftpoStart = parseLocalDate(document.getElementById('inp-cftpo-start').value);
+      const cftpoEnd = parseLocalDate(document.getElementById('inp-cftpo-end').value);
+      const leaveStart = parseLocalDate(document.getElementById('inp-leave-start').value);
+      const leaveEnd = parseLocalDate(document.getElementById('inp-leave-end').value);
+      const returnArrival = parseLocalDate(document.getElementById('inp-return-arrival').value);
+      const missionDays = parseInt(document.getElementById('inp-mission-days').value, 10) || 0;
+      const travelDays = parseInt(document.getElementById('inp-travel-days').value, 10) || 0;
+
+      const countries = [
+        { label: 'Country X', val: (document.getElementById('inp-country-x').value || '').trim() },
+        { label: 'Country Y', val: (document.getElementById('inp-country-y').value || '').trim() },
+        { label: 'Country Z', val: (document.getElementById('inp-country-z').value || '').trim() }
+      ];
+      const enteredCountries = countries.filter(c => c.val.length > 0);
+      const nok = (document.getElementById('inp-nok').value || '').trim();
+      const address = (document.getElementById('inp-address').value || '').trim();
+      const bookingMethod = document.querySelector('input[name="bookingMethod"]:checked')?.value || 'SELF';
+      const companion = document.getElementById('inp-companion').value;
+      const ceiling = parseFloat(document.getElementById('inp-ceiling').value) || 0;
+      const spend = parseFloat(document.getElementById('inp-spend').value) || 0;
+
+      document.getElementById('it-sn').value = sn;
+      document.getElementById('it-rank').value = rank;
+      if (name) {
+        const parts = name.split(',');
+        document.getElementById('it-surname').value = (parts[0] || '').trim();
+        document.getElementById('it-initials').value = (parts[1] || '').trim();
+      }
+
+      const deployDays = inclusiveDays(cftpoStart, cftpoEnd);
+      const requestedLeaveDays = inclusiveDays(leaveStart, leaveEnd);
+      document.getElementById('badge-deploy-days').textContent = deployDays > 0 ? `${deployDays} Days in Theatre` : '0 Days in Theatre';
+
+      const totalDaysEl = document.getElementById('calc-total-days');
+      totalDaysEl.textContent = requestedLeaveDays > 0 ? `${requestedLeaveDays} Days` : '0 Days';
+      totalDaysEl.className = requestedLeaveDays === 17
+        ? 'text-lg font-extrabold font-mono-code text-emerald-700'
+        : 'text-lg font-extrabold font-mono-code text-amber-600';
+
+      const capApplies = hltaOption !== 'HOME_LOC';
+      const min90 = capApplies ? ceiling * 0.9 : 0;
+      document.getElementById('calc-90-pct').textContent = capApplies
+        ? `$${min90.toLocaleString('en-CA', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+        : 'NO CAP';
+      const status90El = document.getElementById('calc-90-status');
+      if (!capApplies) {
+        status90El.textContent = 'Home Location (No Cap)';
+        status90El.className = 'text-[10px] text-emerald-400 font-semibold';
+      } else if (ceiling <= 0) {
+        status90El.textContent = 'Enter Ceiling';
+        status90El.className = 'text-[10px] text-slate-400 font-semibold';
+      } else if (spend >= min90) {
+        status90El.textContent = `Meets 90% Rule (+$${(spend - min90).toFixed(0)})`;
+        status90El.className = 'text-[10px] text-emerald-400 font-semibold';
+      } else {
+        status90El.textContent = `Short by $${(min90 - spend).toFixed(0)}`;
+        status90El.className = 'text-[10px] text-red-400 font-bold';
+      }
+
+      const earliestLeave = cftpoStart ? addDays(cftpoStart, 30) : null;
+      const latestLeave = cftpoEnd ? addDays(cftpoEnd, -30) : null;
+      const claimDeadline = leaveEnd ? addDays(leaveEnd, 10) : null;
+      document.getElementById('summary-earliest-leave').textContent = formatYMD(earliestLeave);
+      document.getElementById('summary-latest-leave').textContent = formatYMD(latestLeave);
+      document.getElementById('summary-claim-deadline').textContent = formatYMD(claimDeadline);
+      document.getElementById('gate-deadline-badge').textContent = formatYMD(claimDeadline);
+      document.getElementById('gate3-return-date').textContent = formatYMD(leaveEnd);
+      document.getElementById('gate4-cutoff-date').textContent = formatYMD(claimDeadline);
+
+      const checks = [];
+      checks.push({
+        status: deployDays >= 120 ? 'PASS' : (deployDays > 0 ? 'BLOCK' : 'WARN'),
+        title: '1. Deployment Duration (CBI 10.21.03)',
+        detail: deployDays > 0 ? `${deployDays} consecutive days.` : 'Enter CFTPO dates.'
+      });
+
+      if (!cftpoStart || !cftpoEnd || !leaveStart || !leaveEnd) {
+        checks.push({ status: 'WARN', title: '2. First-30 / Last-30 Buffer', detail: 'Enter CFTPO and Leave dates.' });
+      } else {
+        const dStart = diffDays(cftpoStart, leaveStart);
+        const dEnd = diffDays(leaveEnd, cftpoEnd);
+        checks.push({
+          status: (dStart >= 30 && dEnd >= 30) ? 'PASS' : 'BLOCK',
+          title: '2. First-30 / Last-30 Buffer',
+          detail: `Start buffer: ${dStart}d; End buffer: ${dEnd}d.`
+        });
+      }
+
+      const returnDelta = (leaveEnd && returnArrival) ? diffDays(leaveEnd, returnArrival) : null;
+      checks.push({
+        status: returnDelta === 0 ? 'PASS' : (returnDelta === null ? 'WARN' : 'BLOCK'),
+        title: '3. AO Out Day 1 / Re-entry Final Day Lock',
+        detail: returnDelta === null ? 'Confirm return date.' : (returnDelta === 0 ? 'Exact match.' : `Delta: ${returnDelta} day(s).`)
+      });
+
+      const flaggedRestricted = enteredCountries.filter(c => RESTRICTED_COUNTRIES.some(r => c.val.toLowerCase().includes(r)));
+      const flaggedAo = enteredCountries.filter(c => AO_NO_GO_COUNTRIES.some(a => c.val.toLowerCase().includes(a)));
+      const flaggedOrange = enteredCountries.filter(c => ORANGE_TRANSIT_COUNTRIES.some(o => c.val.toLowerCase().includes(o)));
+      const vetPill = document.getElementById('country-vet-pill');
+
+      if (flaggedRestricted.length || flaggedAo.length) {
+        vetPill.textContent = 'NO-GO: AO / Restricted';
+        vetPill.className = 'text-[11px] font-bold px-2 py-0.5 rounded bg-red-100 text-red-800';
+        checks.push({
+          status: 'BLOCK',
+          title: '4. AO No-Go (PL/LT/EE) & Restricted Vetting',
+          detail: `Blocked: ${[...flaggedAo, ...flaggedRestricted].map(x => `${x.label} (${x.val})`).join(', ')}.`
+        });
+      } else if (flaggedOrange.length) {
+        vetPill.textContent = 'Orange: No-Go / Transit (TFSO)';
+        vetPill.className = 'text-[11px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900';
+        checks.push({
+          status: 'WARN',
+          title: '4. Orange Destinations (New TFSO)',
+          detail: 'Orange destinations are No-Go / transit under the new TFSO. NOIT not required.'
+        });
+      } else {
+        vetPill.textContent = 'Cleared (NOIT N/R)';
+        vetPill.className = 'text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800';
+        checks.push({
+          status: 'PASS',
+          title: '4. AO No-Go & TFSO Vetting (NOIT N/R)',
+          detail: enteredCountries.length ? `Cleared: ${enteredCountries.map(c => c.val).join(' → ')}.` : 'Enter Countries X, Y, Z.'
+        });
+      }
+
+      checks.push({
+        status: (requestedLeaveDays === 17 && missionDays + travelDays === 17) ? 'PASS' : 'WARN',
+        title: '5. 17-Day Window & Home Leave Travel',
+        detail: `Window: ${requestedLeaveDays}d (${missionDays}M + ${travelDays}T). Home dest: ${homeDest}; PSP booked; boarding passes N/R.`
+      });
+
+      checks.push({
+        status: (!capApplies || spend >= min90) ? 'PASS' : 'WARN',
+        title: '6. Cap & 90% Rule',
+        detail: capApplies ? `Ceiling $${ceiling}, 90% $${min90.toFixed(0)}, Spend $${spend}.` : 'Home location — no cap applies.'
+      });
+
+      const container = document.getElementById('audit-cards-container');
+      container.innerHTML = '';
+      let passCount = 0, blockCount = 0;
+      checks.forEach(c => {
+        if (c.status === 'PASS') passCount++;
+        if (c.status === 'BLOCK') blockCount++;
+        const cls = c.status === 'PASS' ? 'border-emerald-200 bg-emerald-50/60' : (c.status === 'BLOCK' ? 'border-red-300 bg-red-50' : 'border-amber-200 bg-amber-50/70');
+        const bCls = c.status === 'PASS' ? 'bg-emerald-600 text-white' : (c.status === 'BLOCK' ? 'bg-red-600 text-white' : 'bg-amber-500 text-slate-950');
+        container.innerHTML += `<div class="rounded-lg border p-3 ${cls}"><div class="flex items-start justify-between gap-2"><h3 class="text-xs font-bold text-slate-900">${c.title}</h3><span class="px-2 py-0.5 rounded text-[10px] font-extrabold ${bCls}">${c.status}</span></div><p class="text-[11px] text-slate-700 mt-1">${c.detail}</p></div>`;
+      });
+
+      document.getElementById('audit-score-pill').textContent = `${passCount}/6 Passed`;
+      const badge = document.getElementById('overall-badge');
+      badge.innerHTML = blockCount > 0
+        ? `<i class="fa-solid fa-octagon-exclamation"></i><span>${blockCount} BLOCKER(S)</span>`
+        : `<i class="fa-solid fa-circle-check"></i><span>READY FOR STEP 5 (M-DRIVE / OR)</span>`;
+
+      document.getElementById('cf-sn').textContent = sn || '[SN]';
+      document.getElementById('cf-rank').textContent = rank || '[RANK]';
+      document.getElementById('cf-name').textContent = name || '[LAST NAME, INITIALS]';
+      document.getElementById('cf-unit').textContent = unit || '[COMPONENT / HOME UNIT]';
+      document.getElementById('cf-op').textContent = op || '[DEPLOYED OP / CAMP]';
+      document.getElementById('cf-authority').textContent = capApplies ? 'CBI 10.21.06 (3RD LOCATION HLTA)' : 'HOME LOCATION (NO CAP)';
+      document.getElementById('cf-cftpo').textContent = (cftpoStart && cftpoEnd) ? `${formatYMD(cftpoStart)} TO ${formatYMD(cftpoEnd)} (${deployDays} DAYS)` : '[CFTPO START TO END]';
+      document.getElementById('cf-leave-start').textContent = formatYMD(leaveStart);
+      document.getElementById('cf-leave-end').textContent = formatYMD(leaveEnd);
+      document.getElementById('cf-days-split').textContent = `${requestedLeaveDays} DAYS (${missionDays}M + ${travelDays}T)`;
+      const routeStr = enteredCountries.map(c => c.val).join('  →  ');
+      document.getElementById('cf-countries').textContent = routeStr ? `${routeStr.toUpperCase()} (AO NO-GO / NOIT N/R)` : '[COUNTRY X → COUNTRY Y → COUNTRY Z]';
+      document.getElementById('cf-address').textContent = address || '[PRIMARY LEAVE ADDRESS & PHONE]';
+      document.getElementById('cf-nok').textContent = nok || '[NOK NAME, RELATION & PHONE]';
+      document.getElementById('cf-remarks').textContent =
+        `1. OPTION: ${capApplies ? '3RD-LOC' : 'HOME (NO CAP)'}. BOOKING: ${bookingMethod}. NOIT: N/R. AO (PL/LT/EE): NO-GO. ORANGE: NO-GO/TRANSIT (TFSO). ` +
+        `2. STEP 5: S1 M-DRIVE UPLOAD → OR VERIFY → EMAIL TRAVEL SUPERVISORS. ` +
+        `3. CLAIM PACK: PROOF/DCBA/NOIT/BOARDING PASSES N/R; EMAIL SCANS/PHOTOS (5D JAN24) OR WALK-IN RECEIPTS.` +
+        (companion === 'YES' ? ' 4. SEPARATE RECEIPTS MANDATORY.' : '');
+      document.getElementById('cf-attest-return').textContent = formatYMD(leaveEnd);
+      document.getElementById('cf-attest-deadline').textContent = formatYMD(claimDeadline);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      for (let i = 0; i < 9; i++) addItineraryLeg();
+      loadSampleData();
+    });
+  </script>
+</body>
+</html>
